@@ -1,0 +1,11 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache"><title>관심 매물</title></head>
+<body><p id="m" style="font-family:sans-serif;color:#888;padding:2em">불러오는 중…</p>
+<script>
+fetch("report.html?t=" + Date.now(), {cache: "no-store"})
+  .then(function (r) { if (!r.ok) throw r.status; return r.text(); })
+  .then(function (h) { var at = location.hash; document.open(); document.write(h); document.close();
+                       if (at) { var el = document.getElementById(decodeURIComponent(at.slice(1))); if (el) el.scrollIntoView(); } })
+  .catch(function () { location.replace("report.html?t=" + Date.now()); });
+</script></body></html>
